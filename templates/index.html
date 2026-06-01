@@ -1,7 +1,43 @@
-<!DOCTYPE html>
-<html>
-  <header></header>
-  <body>
-    <p>Hello World!</p>
-  </body>
-</html>
+{% extends 'layout.html' %}
+
+{% block title %}
+<title>File List</title>
+{% endblock %}
+
+{% block content %}
+
+{% if not user %}
+  <div>
+    <a href="{{ url_for('sign_in') }}">Sign In</a> | 
+    <a href="{{ url_for('sign_up') }}">New User</a>
+  </div>
+{% endif %}
+
+<ul>
+{% for file in files %}
+  <li>
+    <a href="{{ url_for('display', file_name=file)}}">{{ file }}</a> | 
+    <a href="/{{ file }}/edit">Edit</a>
+    <form class="inline" action="{{ url_for('delete_file', file_name=file )}}" method="POST">
+      <button type="submit">Delete</button>
+    </form>
+    <form class="inline" action="{{ url_for('duplicate_file', file_name=file )}}" method="POST">
+      <button type="submit">Duplicate</button>
+    </form>
+  </li>
+{% endfor %}
+</ul>
+
+<div>
+  <a href="{{ url_for('new_document') }}">New Document</a>
+</div>
+
+{% if user %}
+<form action="{{ url_for('sign_out') }}" method="POST">
+  <p class="user-status">You are signed in as {{ user.name }}
+  <button type="submit">Sign out</button>
+  </p>
+</form>
+{% endif %}
+
+{% endblock %}

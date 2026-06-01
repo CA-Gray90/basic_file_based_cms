@@ -1,0 +1,22 @@
+{% extends 'layout.html' %}
+
+{% block title %}
+<title>Sign In</title>
+{% endblock %}
+
+
+{% block content %}
+<form action="{{ url_for('validate_credentials')}}" method="POST">
+  <div>
+    <label for="username">Username:</label>
+    <input type="text" id="username" name="username" value="{{ user }}">
+  </div>
+
+  <div>
+    <label for="password">Password:</label>
+    <input type="text" id="password" name="password" value="">
+  </div>
+
+  <button type="submit">Sign in</button>
+</form>
+{% endblock %}

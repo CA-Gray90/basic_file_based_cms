@@ -1,0 +1,22 @@
+{% extends 'layout.html' %}
+
+{% block title %}
+<title>New Document</title>
+{% endblock %}
+
+{% block content %}
+{% with messages=get_flashed_messages() %}
+  {% if messages %}
+    {% for message in messages %}
+      <p class="message">{{ message }}</p>
+    {% endfor %}
+  {% endif %}
+{% endwith %}
+<form action="{{ url_for('save_new')}}" method="POST">
+  <label for="new_document">Add a new document:</label>
+  <div>
+    <input type="text" id="new_document" name="new_document" value="{{ file_name }}">
+    <button type="submit" >Create</button>
+  </div>
+</form>
+{% endblock %}

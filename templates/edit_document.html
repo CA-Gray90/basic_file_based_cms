@@ -1,0 +1,20 @@
+{% extends 'layout.html' %}
+
+{% block title %}
+<title>Edit Document</title>
+{% endblock %}
+
+{% block content %}
+<form action="{{ url_for('save_document', file_name=file_name) }}" method="post">
+  <label for="new_content">Edit content of {{ file_name }}:</label>
+  <div>
+    <textarea type="text" id="new_content" name="new_contents" cols="100" rows="20">{{ contents }}
+    </textarea>
+  </div>
+  <br>
+  <div>
+    <input type="submit" value="Save Contents">
+    <a href="{{ url_for('home') }}">Cancel</a>
+  </div>
+</form>
+{% endblock %}

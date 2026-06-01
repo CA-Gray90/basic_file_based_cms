@@ -1,0 +1,24 @@
+{% extends 'layout.html' %}
+
+{% block title %}
+<title>Sign Up</title>
+{% endblock %}
+
+{% block content %}
+<di>
+  <p>Welcome to the sign up page.</p>
+</di>
+
+<form action="{{ url_for('save_new_user') }}" method="POST">
+  <div>
+    <label for="new_user">Enter your new username:</label>
+    <input type="text" id="new_user" name="new_user">
+  </div>
+  <br>
+  <div>
+    <label for="new_password">Enter your password:</label>
+    <input type="text" id="new_password" name="new_password">
+  </div>
+  <button type="submit">Sign Up</button>
+</form>
+{% endblock %}

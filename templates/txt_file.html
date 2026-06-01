@@ -1,0 +1,9 @@
+{% extends 'layout.html' %}
+
+{% block title %}
+  <title>{{ file.name }}</title>
+{% endblock %}
+
+{% block content %}
+  {{ file.contents }}
+{% endblock %}
